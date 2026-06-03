@@ -1,0 +1,178 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2rem;border-bottom:0.5px solid var(--color-border-tertiary);position:sticky;top:0;background:var(--color-background-primary);z-index:10}
+.logo{font-size:18px;font-weight:500;letter-spacing:-0.5px}
+.logo span{color:#7F77DD}
+.nav-links{display:flex;gap:1.5rem;font-size:14px;color:var(--color-text-secondary)}
+
+.nav-links a{
+  text-decoration:none;color:inherit
+}
+.nav-links a:hover{color:var(--color-text-primary)}
+.btn-nav{font-size:13px;padding:6px 16px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-primary);cursor:pointer}
+.btn-nav:hover{background:var(--color-background-secondary)}
+.btn-primary{font-size:14px;padding:10px 24px;border:none;border-radius:var(--border-radius-md);background:#534AB7;color:#EEEDFE;cursor:pointer;font-weight:500}
+.btn-primary:hover{background:#3C3489}
+.btn-outline{font-size:14px;padding:10px 24px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-primary);cursor:pointer}
+.hero{padding:5rem 2rem 4rem;text-align:center;max-width:680px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 12px;border-radius:20px;background:#EEEDFE;color:#534AB7;margin-bottom:1.5rem;border:0.5px solid #AFA9EC}
+.hero h1{font-size:42px;font-weight:500;line-height:1.2;letter-spacing:-1px;margin-bottom:1rem}
+.hero h1 span{color:#7F77DD}
+.hero p{font-size:17px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:2rem}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 2rem 3rem;max-width:680px;margin:0 auto}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1.2rem;text-align:center}
+.metric-num{font-size:28px;font-weight:500;color:#534AB7}
+.metric-label{font-size:13px;color:var(--color-text-secondary);margin-top:4px}
+.section{padding:3rem 2rem;border-top:0.5px solid var(--color-border-tertiary)}
+.section-label{font-size:12px;font-weight:500;color:#7F77DD;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.section-title{font-size:26px;font-weight:500;margin-bottom:8px;letter-spacing:-0.5px}
+.section-sub{font-size:15px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:2rem}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.service-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.2rem}
+.service-icon{width:36px;height:36px;border-radius:var(--border-radius-md);background:#EEEDFE;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.service-icon i{font-size:18px;color:#534AB7}
+.service-card h3{font-size:14px;font-weight:500;margin-bottom:6px}
+.service-card p{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.product-box{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:2rem;border:0.5px solid var(--color-border-tertiary)}
+.product-header{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.product-logo{width:44px;height:44px;border-radius:var(--border-radius-md);background:#534AB7;display:flex;align-items:center;justify-content:center}
+.product-logo i{font-size:22px;color:#EEEDFE}
+.product-box h3{font-size:20px;font-weight:500}
+.product-box .tagline{font-size:14px;color:var(--color-text-secondary);margin-bottom:1.5rem}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem}
+.pill{font-size:12px;padding:4px 12px;border-radius:20px;background:#EEEDFE;color:#534AB7;border:0.5px solid #AFA9EC}
+.coming-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 12px;border-radius:20px;background:var(--color-background-warning);color:var(--color-text-warning);border:0.5px solid var(--color-border-warning)}
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.step{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem;position:relative}
+.step-num{font-size:11px;font-weight:500;color:#7F77DD;margin-bottom:8px}
+.step h4{font-size:13px;font-weight:500;margin-bottom:4px}
+.step p{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.cta-section{padding:3rem 2rem;text-align:center;background:var(--color-background-secondary);border-top:0.5px solid var(--color-border-tertiary)}
+.cta-section h2{font-size:26px;font-weight:500;margin-bottom:8px;letter-spacing:-0.5px}
+.cta-section p{font-size:15px;color:var(--color-text-secondary);margin-bottom:1.5rem}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.footer{padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;border-top:0.5px solid var(--color-border-tertiary);font-size:13px;color:var(--color-text-secondary)}
+</style>
+
+<h2 class="sr-only">Novaxis — AI/ML solutions company website</h2>
+
+<nav class="nav">
+  <div class="logo">Nova<span>xis</span></div>
+  <div class="nav-links">
+    <a href="#">Services</a>
+    <a href="#">Product</a>
+    <a href="#">About</a>
+  </div>
+  <button class="btn-nav">Get in touch</button>
+</nav>
+
+<div class="hero">
+  <div class="badge"><i class="ti ti-sparkles" aria-hidden="true"></i> AI/ML Solutions & B2B SaaS</div>
+  <h1>Intelligence that <span>moves your business</span> forward</h1>
+  <p>Novaxis builds custom AI and machine learning solutions that turn your data into decisions — and ships a flagship SaaS product built for modern enterprises.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="sendPrompt('Tell me more about Novaxis services')">Explore our work ↗</button>
+    <button class="btn-outline">See the product</button>
+  </div>
+</div>
+
+<div class="metrics">
+  <div class="metric"><div class="metric-num">40+</div><div class="metric-label">AI models shipped</div></div>
+  <div class="metric"><div class="metric-num">98%</div><div class="metric-label">Client satisfaction</div></div>
+  <div class="metric"><div class="metric-num">3×</div><div class="metric-label">Avg efficiency gain</div></div>
+</div>
+
+<div class="section">
+  <div class="section-label">What we do</div>
+  <div class="section-title">End-to-end AI/ML services</div>
+  <div class="section-sub">From raw data to production-ready systems, we handle the full stack.</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-brain" aria-hidden="true"></i></div>
+      <h3>ML model development</h3>
+      <p>Custom models trained on your data for classification, regression, and prediction.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-chart-dots" aria-hidden="true"></i></div>
+      <h3>Predictive analytics</h3>
+      <p>Turn historical patterns into actionable forecasts across your business units.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-robot" aria-hidden="true"></i></div>
+      <h3>AI automation</h3>
+      <p>Automate workflows, reduce manual overhead, and scale operations intelligently.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-database" aria-hidden="true"></i></div>
+      <h3>Data engineering</h3>
+      <p>Pipelines, warehouses, and infrastructure built for AI-ready data at any scale.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-messages" aria-hidden="true"></i></div>
+      <h3>LLM integration</h3>
+      <p>Embed large language models into your products — chatbots, RAG, agents.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i></div>
+      <h3>ML ops & deployment</h3>
+      <p>Model monitoring, versioning, and cloud deployment that keeps systems healthy.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Our product</div>
+  <div class="section-title">Something big is coming</div>
+  <div class="section-sub">We're building a flagship B2B SaaS product — purpose-built to put AI at the core of enterprise operations.</div>
+  <div class="product-box">
+    <div class="product-header">
+      <div class="product-logo"><i class="ti ti-rocket" aria-hidden="true"></i></div>
+      <div>
+        <h3>Novaxis Platform</h3>
+        <div class="coming-badge"><i class="ti ti-clock" aria-hidden="true"></i> In development</div>
+      </div>
+    </div>
+    <p class="tagline">A unified intelligence layer for B2B teams — connect your data, surface insights, and act on them — all in one place.</p>
+    <div class="pill-row">
+      <span class="pill">AI-native</span>
+      <span class="pill">Enterprise-ready</span>
+      <span class="pill">API-first</span>
+      <span class="pill">Multi-tenant</span>
+      <span class="pill">SOC 2 planned</span>
+    </div>
+    <button class="btn-primary" onclick="sendPrompt('I want to join the Novaxis early access waitlist')">Join the waitlist ↗</button>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">How we work</div>
+  <div class="section-title">From brief to breakthrough</div>
+  <div class="section-sub">A clear process, no guesswork.</div>
+  <div class="process-steps">
+    <div class="step"><div class="step-num">01</div><h4>Discovery</h4><p>We audit your data, goals, and constraints.</p></div>
+    <div class="step"><div class="step-num">02</div><h4>Strategy</h4><p>We map the right AI approach to your problem.</p></div>
+    <div class="step"><div class="step-num">03</div><h4>Build</h4><p>Iterative development with constant feedback loops.</p></div>
+    <div class="step"><div class="step-num">04</div><h4>Deploy</h4><p>Production-ready rollout with full handoff or managed ops.</p></div>
+  </div>
+</div>
+
+<div class="cta-section">
+  <h2>Ready to build with AI?</h2>
+  <p>Talk to our team about your next project — no jargon, just results.</p>
+  <div class="cta-btns">
+    <button class="btn-primary" onclick="sendPrompt('I want to book a discovery call with Novaxis')">Book a discovery call ↗</button>
+    <button class="btn-outline">View case studies</button>
+  </div>
+</div>
+
+<div class="footer">
+  <span>© 2026 Novaxis</span>
+  <div style="display:flex;gap:1rem">
+    <a href="#" style="color:inherit;text-decoration:none">LinkedIn</a>
+    <a href="#" style="color:inherit;text-decoration:none">Twitter</a>
+    <a href="#" style="color:inherit;text-decoration:none">Email</a>
+  </div>
+</div>
